@@ -1,0 +1,861 @@
+/* ==========================================================================
+   Simulator CSS - Breadboard, Raspberry Pi & Pico, Components, Wiring
+   ========================================================================== */
+
+.simulator-container {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Simulator Toolbar */
+.sim-toolbar {
+  height: 48px;
+  background: rgba(17, 24, 39, 0.95);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+.sim-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sim-select {
+  background: var(--bg-tertiary);
+  color: var(--text-main);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  outline: none;
+}
+
+.sim-select:focus {
+  border-color: var(--accent-cyan);
+}
+
+/* Wire Color Palette */
+.wire-palette {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.wire-palette-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.wire-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.wire-swatch:hover {
+  transform: scale(1.15);
+}
+
+.wire-swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* Circuit Canvas Workspace */
+.sim-workspace {
+  flex: 1;
+  position: relative;
+  background: radial-gradient(#1e293b 1px, transparent 1px), #0b0f19;
+  background-size: 20px 20px;
+  overflow: auto;
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  user-select: none;
+}
+
+.canvas-artboard {
+  position: relative;
+  width: 1100px;
+  height: 680px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* SVG Wiring Overlay */
+.wiring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.wire-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  cursor: pointer;
+  pointer-events: stroke;
+  transition: stroke-width 0.15s, filter 0.15s;
+}
+
+.wire-path:hover {
+  stroke-width: 6px !important;
+  filter: drop-shadow(0 0 4px #fff);
+}
+
+.wire-path.selected {
+  stroke-dasharray: 4, 3;
+  animation: wire-dash 1s linear infinite;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+@keyframes wire-dash {
+  to { stroke-dashoffset: -14; }
+}
+
+.wire-preview {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 5, 5;
+  pointer-events: none;
+}
+
+/* Hardware Boards & Breadboard Positioning */
+.board-container {
+  position: absolute;
+  transition: box-shadow 0.2s;
+  cursor: grab;
+  user-select: none;
+  z-index: 2;
+}
+
+.board-container:active {
+  cursor: grabbing;
+}
+
+/* Raspberry Pi 5 Board */
+.rpi-board {
+  width: 380px;
+  height: 250px;
+  background: linear-gradient(135deg, #1b5e20 0%, #134216 100%);
+  border-radius: 14px;
+  border: 2px solid #2e7d32;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 0, 0, 0.5);
+  position: relative;
+  padding: 12px;
+}
+
+.rpi-label {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.rpi-chip {
+  position: absolute;
+  top: 75px;
+  left: 90px;
+  width: 65px;
+  height: 65px;
+  background: #374151;
+  border-radius: 4px;
+  border: 1px solid #4b5563;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-family: var(--font-mono);
+  color: #9ca3af;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.rpi-ports {
+  position: absolute;
+  right: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.port-metal {
+  width: 32px;
+  height: 38px;
+  background: linear-gradient(to right, #94a3b8, #cbd5e1);
+  border: 1px solid #64748b;
+  border-radius: 3px 0 0 3px;
+  box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* 40-Pin GPIO Header on Pi */
+.gpio-header {
+  position: absolute;
+  top: 10px;
+  left: 160px;
+  display: grid;
+  grid-template-columns: repeat(20, 9px);
+  grid-template-rows: repeat(2, 9px);
+  gap: 3px;
+  background: #111827;
+  padding: 4px;
+  border-radius: 3px;
+  border: 1px solid #374151;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Raspberry Pi Pico Board */
+.pico-board {
+  width: 170px;
+  height: 360px;
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+  border-radius: 8px;
+  border: 2px solid #22c55e;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+  padding: 10px;
+}
+
+.pico-usb {
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 16px);
+  width: 32px;
+  height: 14px;
+  background: #cbd5e1;
+  border: 1px solid #64748b;
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.pico-rp2040 {
+  position: absolute;
+  top: 120px;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 48px;
+  background: #1f2937;
+  border-radius: 3px;
+  border: 1px solid #4b5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.pico-led-onboard {
+  position: absolute;
+  top: 36px;
+  left: 30px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #334155;
+  border: 1px solid #475569;
+  transition: all 0.2s;
+}
+
+.pico-led-onboard.lit {
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+/* Pico Pin Columns (Left & Right castellated pads) */
+.pico-pins-left, .pico-pins-right {
+  position: absolute;
+  top: 25px;
+  bottom: 25px;
+  width: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pico-pins-left { left: 4px; }
+.pico-pins-right { right: 4px; }
+
+/* Interactive Pins (Sockets / Castellated Pads) */
+.pin-socket {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #facc15;
+  border: 1.5px solid #78350f;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+  cursor: crosshair;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.pin-socket::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #1c1917;
+}
+
+.pin-socket:hover {
+  transform: scale(1.6);
+  box-shadow: 0 0 8px #facc15;
+  z-index: 100;
+}
+
+.pin-socket.source-active {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  animation: pulse-pin 1s infinite alternate;
+}
+
+@keyframes pulse-pin {
+  from { transform: scale(1.3); }
+  to { transform: scale(1.7); }
+}
+
+/* Pin Tooltip */
+.pin-tooltip {
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--accent-cyan);
+  color: #fff;
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  padding: 3px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 150;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.pin-socket:hover .pin-tooltip {
+  opacity: 1;
+}
+
+/* ================= Breadboard ================= */
+.breadboard {
+  width: 580px;
+  height: 290px;
+  background: #e2e8f0;
+  border-radius: 12px;
+  border: 3px solid #cbd5e1;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), inset 0 0 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Power Rails */
+.breadboard-rail {
+  height: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.rail-line-positive {
+  position: absolute;
+  top: 9px;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: #ef4444;
+  opacity: 0.8;
+}
+
+.rail-line-negative {
+  position: absolute;
+  bottom: 9px;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: #3b82f6;
+  opacity: 0.8;
+}
+
+.rail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.rail-sign {
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  width: 12px;
+}
+.rail-sign.pos { color: #ef4444; }
+.rail-sign.neg { color: #3b82f6; }
+
+/* Terminal Area (Cols 1-30, Rows a-e and f-j) */
+.breadboard-terminal {
+  height: 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.terminal-half {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.terminal-trough {
+  height: 14px;
+  background: #cbd5e1;
+  border-radius: 2px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: #64748b;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+/* Breadboard Tie-Point Hole */
+.bb-hole {
+  width: 10px;
+  height: 10px;
+  background: #1e293b;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.15);
+  cursor: crosshair;
+  position: relative;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.bb-hole:hover {
+  background: #38bdf8;
+  transform: scale(1.6);
+  z-index: 100;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.bb-hole.has-wire {
+  background: #f59e0b;
+}
+
+.bb-hole.highlight-bus {
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+/* ================= Circuit Components ================= */
+.circuit-comp {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  z-index: 15;
+  transition: filter 0.15s;
+}
+
+.circuit-comp:active {
+  cursor: grabbing;
+}
+
+.circuit-comp.selected {
+  outline: 2px dashed var(--accent-cyan);
+  outline-offset: 4px;
+}
+
+/* LED Component */
+.comp-led {
+  width: 28px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.led-bulb {
+  width: 24px;
+  height: 28px;
+  border-radius: 12px 12px 6px 6px;
+  background: radial-gradient(circle at 35% 30%, #fca5a5 0%, #ef4444 60%, #991b1b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  position: relative;
+  transition: all 0.15s ease-out;
+}
+
+.led-bulb.green {
+  background: radial-gradient(circle at 35% 30%, #86efac 0%, #22c55e 60%, #166534 100%);
+}
+
+.led-bulb.lit.green {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #4ade80 40%, #16a34a 100%);
+  box-shadow: 0 0 24px #22c55e, 0 0 12px #4ade80, 0 0 45px rgba(34, 197, 94, 0.6);
+}
+
+.led-bulb.lit.red {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f87171 40%, #dc2626 100%);
+  box-shadow: 0 0 24px #ef4444, 0 0 12px #f87171, 0 0 45px rgba(239, 68, 68, 0.6);
+}
+
+.led-bulb.burnt-out {
+  background: #475569 !important;
+  box-shadow: 0 0 10px #000 !important;
+  filter: grayscale(1);
+}
+
+.led-legs {
+  display: flex;
+  justify-content: space-between;
+  width: 16px;
+  height: 20px;
+}
+
+.led-leg {
+  width: 2px;
+  height: 100%;
+  background: #cbd5e1;
+  position: relative;
+}
+
+/* Resistor Component */
+.comp-resistor {
+  width: 44px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.resistor-body {
+  width: 30px;
+  height: 12px;
+  background: #fef3c7;
+  border-radius: 4px;
+  border: 1px solid #d97706;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.resistor-band {
+  width: 3px;
+  height: 100%;
+}
+
+.resistor-wire-left, .resistor-wire-right {
+  width: 7px;
+  height: 2px;
+  background: #cbd5e1;
+}
+
+/* Piezo Buzzer Component */
+.comp-buzzer {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #374151 0%, #1f2937 60%, #111827 100%);
+  border: 2px solid #4b5563;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.buzzer-hole {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #030712;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.comp-buzzer.sounding {
+  animation: buzz-shake 0.1s infinite;
+}
+
+@keyframes buzz-shake {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.06) rotate(1.5deg); }
+}
+
+/* Pushbutton Component */
+.comp-button {
+  width: 32px;
+  height: 32px;
+  background: #1e293b;
+  border-radius: 4px;
+  border: 1px solid #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+.btn-cap {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.comp-button.pressed .btn-cap {
+  transform: scale(0.9);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* DS3231 RTC Module */
+.comp-rtc {
+  width: 80px;
+  height: 48px;
+  background: #1d4ed8;
+  border-radius: 6px;
+  border: 1px solid #3b82f6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  padding: 4px;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+}
+
+.rtc-battery {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 1px solid #94a3b8;
+  position: absolute;
+  top: 5px;
+  left: 6px;
+}
+
+/* MicroSD Card Module */
+.comp-microsd {
+  width: 68px;
+  height: 48px;
+  background: #0284c7;
+  border-radius: 5px;
+  border: 1px solid #38bdf8;
+  position: relative;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.sd-slot {
+  width: 24px;
+  height: 28px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  position: absolute;
+  right: 5px;
+  top: 10px;
+  border: 1px solid #64748b;
+}
+
+/* 2D QR Scanner Module */
+.comp-scanner {
+  width: 82px;
+  height: 52px;
+  background: #334155;
+  border-radius: 6px;
+  border: 1px solid #64748b;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.scanner-lens {
+  width: 22px;
+  height: 18px;
+  background: #0f172a;
+  border: 2px solid #ef4444;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanner-beam {
+  width: 14px;
+  height: 2px;
+  background: #ef4444;
+  box-shadow: 0 0 6px #ef4444;
+  animation: scan-pulse 0.8s infinite alternate;
+}
+
+@keyframes scan-pulse {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* ================= Code Editor & Console Side Panel ================= */
+.sim-sidepanel {
+  width: 440px;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  z-index: 25;
+}
+
+.sidepanel-header {
+  height: 48px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.sidepanel-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.code-editor-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #0d1117;
+  overflow: hidden;
+}
+
+.editor-textarea {
+  flex: 1;
+  background: transparent;
+  color: #f0f6fc;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  border: none;
+  outline: none;
+  padding: 14px;
+  resize: none;
+  white-space: pre;
+  tab-size: 4;
+}
+
+/* Live Terminal / Console Panel */
+.sim-console-wrapper {
+  height: 200px;
+  background: #090d16;
+  border-top: 1px solid var(--border-medium);
+  display: flex;
+  flex-direction: column;
+}
+
+.console-header {
+  height: 32px;
+  background: #111827;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.console-output {
+  flex: 1;
+  padding: 10px 14px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #38bdf8;
+}
+
+.console-line {
+  margin-bottom: 2px;
+  word-break: break-all;
+}
+
+.console-line.error { color: #f87171; }
+.console-line.warn { color: #fbbf24; }
+.console-line.success { color: #4ade80; }
+.console-line.info { color: #94a3b8; }
